@@ -58,7 +58,8 @@ fun MatAdimEkrani(g: Gezgin) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Yazi(ad, 12.sp, renk = Renk.gri, modifier = Modifier.width(60.dp))
                             BoxWithConstraints(Modifier.weight(1f).height(14.dp).clip(CircleShape).background(Color(0xFFF0F0F2))) {
-                                Row { parca.forEach { (w, c) -> Box(Modifier.width(maxWidth * w).fillMaxHeight().background(c)) } }
+                                val mw = maxWidth
+                                Row { parca.forEach { (w, c) -> Box(Modifier.width(mw * w).fillMaxHeight().background(c)) } }
                             }
                             Yazi(t, 13.sp, FontWeight.Bold, modifier = Modifier.width(44.dp).padding(start = 8.dp))
                         }

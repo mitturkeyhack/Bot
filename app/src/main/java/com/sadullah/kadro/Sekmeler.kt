@@ -65,7 +65,7 @@ fun AnaSayfa(depo: Depo, g: Gezgin) {
             Column(Modifier.weight(1f)) { Yazi("Hedefin", 12.sp, renk = Renk.gri); Yazi(KADROLAR[depo.kadro].first, 18.sp, FontWeight.Bold) }
             Row(Modifier.clip(CircleShape).background(Color(0xFFFFF4E0)).border(1.dp, Color(0xFFFFD9A0), CircleShape).padding(10.dp, 7.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Resim(R.drawable.r_ates, 18.dp); Spacer(Modifier.width(4.dp)); Yazi("${depo.seri} gün", 13.sp, FontWeight.Bold, Color(0xFF9A4B00))
+                PIkon(Ikon.ates, Color(0xFFE07B00), 18.dp); Spacer(Modifier.width(4.dp)); Yazi("${depo.seri} gün", 13.sp, FontWeight.Bold, Color(0xFF9A4B00))
             }
         }
         Column(Modifier.padding(20.dp, 16.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Renk.mavi).padding(20.dp)) {
@@ -247,7 +247,7 @@ fun ProfilEkrani(depo: Depo, g: Gezgin) {
             IkinciButon(if (sifirSor) "Emin misin? Tüm ilerleme silinir" else "İlerlemeyi sıfırla") {
                 if (sifirSor) { depo.sifirla(); g.kok(Ekran.Giris) } else sifirSor = true
             }
-            Yazi("Kadro 1.0 · Erkam Yazılım\nİkonlar: Microsoft Fluent Emoji (MIT), Phosphor (MIT) · Yazı tipi: Geist (OFL)\nHarita yükseklik verisi: Mapzen/AWS Terrain Tiles", 11.5.sp, renk = Renk.gri,
+            Yazi("Kadro 1.0 · Erkam Yazılım\nİkonlar: Fluent Emoji (MIT), Lucide (ISC), Tabler (MIT), Phosphor (MIT) · Yazı tipi: Geist (OFL)\nHarita yükseklik verisi: Mapzen/AWS Terrain Tiles", 11.5.sp, renk = Renk.gri,
                 hiza = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp))
         }
     }

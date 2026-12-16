@@ -21,6 +21,8 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -74,15 +76,17 @@ fun Yazi(
     )
 }
 
-private val ikonOnbellek = HashMap<List<Pair<String, Boolean>>, ImageVector>()
+private val ikonOnbellek = HashMap<IkonV, ImageVector>()
 
 @Composable
-fun PIkon(yol: List<Pair<String, Boolean>>, renk: Color, boy: Dp = 22.dp, modifier: Modifier = Modifier) {
-    val v = remember(yol) {
-        ikonOnbellek.getOrPut(yol) {
-            val b = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 256f, viewportHeight = 256f)
-            yol.forEach { (d, soluk) ->
-                b.addPath(pathData = addPathNodes(d), fill = SolidColor(Color.Black), fillAlpha = if (soluk) 0.2f else 1f)
+fun PIkon(ikon: IkonV, renk: Color, boy: Dp = 22.dp, modifier: Modifier = Modifier) {
+    val v = remember(ikon) {
+        ikonOnbellek.getOrPut(ikon) {
+            val b = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = ikon.kutu, viewportHeight = ikon.kutu)
+            ikon.dolgu.forEach { (d, soluk) -> b.addPath(pathData = addPathNodes(d), fill = SolidColor(Color.Black), fillAlpha = if (soluk) 0.2f else 1f) }
+            ikon.cizgi.forEach { d ->
+                b.addPath(pathData = addPathNodes(d), stroke = SolidColor(Color.Black), strokeLineWidth = 2f,
+                    strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round)
             }
             b.build()
         }

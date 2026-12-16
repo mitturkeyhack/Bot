@@ -31,6 +31,8 @@ Tasarım dosyası Claude'da: "KPSS uygulaması tasarım" (52 ekran). Başlıca b
 - Eksik ekranlar: giriş, 3 adımlı kurulum, tam deneme soru haritası, premium kilit, boş durum, internet yok, bildirimler
 - İkon sistemi: 3D (Fluent Emoji) sadece ders/ödül/kutlama; çift tonlu Phosphor özellik kartlarında; sade Phosphor gezinmede
 
+**İkon seçimi (17.12.2026, Sadullah karşılaştırma tablosundan kendisi seçti):** ev, kitap, saat, kilit, ayar → Lucide; kupa, ateş → Tabler; zil → Phosphor duotone. Seçilmeyen diğer arayüz ikonları da Lucide'e geçirildi ki çizgi dili tek olsun. 3D Fluent simgeler (ders, rozet, kutlama) aynen duruyor. Kodda: `Ikon.kt`.
+
 Renkler: mavi `#0059FD` ana renk, premium anlarda lacivert `#0A1220` + altın `#E9B949` (erkam-web sitesinden alındı). Yazı tipi Geist.
 
 ## Sürüm 1.0'da çalışanlar
@@ -78,7 +80,7 @@ Veriler telefonda saklanır (`Veri.kt` → `Depo`, SharedPreferences). İnternet
 app/src/main/java/com/sadullah/kadro/
   MainActivity.kt   gezinme (Ekran türleri, geri tuşu)
   Tema.kt           renkler, Geist yazı tipi, ortak düğme/kart bileşenleri, Phosphor ikon çizici
-  Ikon.kt           Phosphor duotone ikon yolları
+  Ikon.kt           seçilen ikon seti (Lucide, Tabler, Phosphor zil)
   Veri.kt           dersler, soru bankası, kadrolar, kalıcı depo
   Giris.kt          logo, giriş, kurulum
   Sekmeler.kt       alt menü, ana sayfa, öğrenme yolu, yanlış defteri, profil
@@ -93,7 +95,7 @@ app/src/main/assets/iller.json    Batı Anadolu il sınırları
 
 ## Lisanslar ve kaynaklar
 
-- Ikonlar: Microsoft Fluent Emoji (MIT), Phosphor Icons (MIT)
+- Ikonlar: Microsoft Fluent Emoji (MIT), Lucide (ISC), Tabler Icons (MIT), Phosphor Icons (MIT)
 - Yazı tipi: Geist (SIL OFL, `GEIST-LICENSE.txt`)
 - İl sınırları: turkey-map-react (MIT)
 - Arazi: AWS Terrain Tiles / Mapzen yükseklik verisi
@@ -105,5 +107,6 @@ app/src/main/assets/iller.json    Batı Anadolu il sınırları
 
 ## Değişiklik geçmişi
 
+- **17 Aralık 2026 · ikon seti:** Arayüz ikonları Sadullah'ın seçtiği Lucide + Tabler + Phosphor zil karışımına çevrildi. Ana sayfadaki seri rozetinde Tabler ateş kullanılıyor.
 - **17 Aralık 2026 · 1.0.2 yayında:** https://github.com/mitturkeyhack/Bot/releases/download/v1.0.2/Kadro.apk (1,5 MB). Pixel 6 emülatöründe (Android 14) şu yol denendi: giriş → 3 adımlı kurulum → ana sayfa → soru çözme ve yanlış cevap → Büyük Taarruz (26 Ağustos ve 1 Eylül) → öğrenme yolu → matematik, paragraf, devlet şeması → yanlış defteri → profil. Çökme yok, 16 ekran görüntüsü Actions'taki `test-ekranlari` dosyasında.
 - **17 Aralık 2026 · 1.0:** İlk kodlama. Tasarımdaki ana akış, öğrenme yolları ve Büyük Taarruz haritası Kotlin + Jetpack Compose ile yazıldı. GitHub Actions ile derleme, emülatör testi ve Release kuruldu.

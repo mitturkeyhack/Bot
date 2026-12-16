@@ -70,7 +70,7 @@ Veriler telefonda saklanır (`Veri.kt` → `Depo`, SharedPreferences). İnternet
 9. Karanlık tema
 10. Logo ve Play Store görselleri
 11. Ses (top sesi, marş) ve tarih sahne sonu soruları
-12. Büyük Taarruz: 5. Süvari Kolordusu'nun haritadaki yeri yaklaşık, kaynaktan kontrol edilmeli
+12. Büyük Taarruz: 5. Süvari Kolordusu'nun haritadaki yeri yaklaşık, kaynaktan kontrol edilmeli. Geniş telefonlarda (Pixel 6) süvari figürü alttaki zaman çizelgesinin arkasında kalıyor; kamera biraz yukarı alınmalı.
 
 ## Dosya yapısı
 
@@ -105,4 +105,5 @@ app/src/main/assets/iller.json    Batı Anadolu il sınırları
 
 ## Değişiklik geçmişi
 
+- **17 Aralık 2026 · 1.0.2 yayında:** https://github.com/mitturkeyhack/Bot/releases/download/v1.0.2/Kadro.apk (1,5 MB). Pixel 6 emülatöründe (Android 14) şu yol denendi: giriş → 3 adımlı kurulum → ana sayfa → soru çözme ve yanlış cevap → Büyük Taarruz (26 Ağustos ve 1 Eylül) → öğrenme yolu → matematik, paragraf, devlet şeması → yanlış defteri → profil. Çökme yok, 16 ekran görüntüsü Actions'taki `test-ekranlari` dosyasında.
 - **17 Aralık 2026 · 1.0:** İlk kodlama. Tasarımdaki ana akış, öğrenme yolları ve Büyük Taarruz haritası Kotlin + Jetpack Compose ile yazıldı. GitHub Actions ile derleme, emülatör testi ve Release kuruldu.
